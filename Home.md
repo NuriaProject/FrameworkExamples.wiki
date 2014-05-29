@@ -11,3 +11,4 @@ Examples ordered by module:
 ### Core
 
 ### Network
+* [Hello Browser](https://github.com/NuriaProject/FrameworkExamples/wiki/Hello-Browser) - HttpServer says "Hello World"
