@@ -12,7 +12,7 @@ As in the previous examples, create your project file. For this example, we also
 
 This time the [main.cpp](https://github.com/NuriaProject/FrameworkExamples/blob/master/Network/StreamingData/main.cpp) is a bit more complex. First, you'll want to #include the headers `QUrlQuery` to parse the request URL later on, `QPainter` and `QImage` to draw something and `QBuffer` as buffer device.
 
-Next, make sure you're `QGuiApplication` for this one, else your application will crash when drawing!
+Next, make sure you're using `QGuiApplication` for this one, else your application will crash when drawing!
 
 Let's dive into the interesting part: The actual code. So, we first set up a server again and let it serve static files ([reference 1](https://github.com/NuriaProject/FrameworkExamples/blob/master/Network/StreamingData/main.cpp#L64)). We do this so we can serve the HTML page without having to write it in C++.
 
