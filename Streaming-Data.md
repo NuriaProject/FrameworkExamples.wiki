@@ -4,7 +4,7 @@ In this example I'll show you how you can build a little web-service with QtGui 
 You should've read the [Hello Browser](https://github.com/NuriaProject/FrameworkExamples/wiki/Hello-Browser) and [File Delivery](https://github.com/NuriaProject/FrameworkExamples/wiki/File-Delivery) examples before trying this.
 
 #### The text-renderer webservice
-The webservice we develop in this example will use what we know from the previous two to serve the user a simple HTML formular. When filled out and submitted, he'll be able to view an image containing his input
+The webservice we develop in this example will use what we know from the previous two to serve the user a simple HTML form. When filled out and submitted, he'll be able to view an image containing his input
 rendered on the server. I'll use this opportunity to introduce you to HttpClient's pipeToClient() method :)
 
 #### Lets stream some image
