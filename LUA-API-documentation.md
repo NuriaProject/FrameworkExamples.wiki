@@ -9,6 +9,8 @@ Takes a table which contains the implementation of the class and a name and retu
 ##### Nuria.extend(*implementation*:Table, *parent*:Object, *name*:String):Object
 Works the same like *Nuria.class*, but takes a object as *parent*, meaning the implementation table will extend, in C++ terms sub-class, the parent class. To override a method, simply define a function with the same name in the implementation table.
 
+**Note:** This method will take ownership of *parent*. You should not use it afterwards outside the class implementation.
+
 ### MetaObject features through Lua
 When traversing the implementation table of *Nuria.class* and *Nuria.extend*, fields with a string key beginning with two underscore characters ("__") with a table as value are treated as directives to the runtime. For this to work you need to **append** the name of the field you're refering to after the two underscores, so if you want to define directives for the field ````foo````, you'd write ````__foo = {}````. Inside this table you can use the following fields to modify the behaviour of the field. (Format is 'name = type:allowedFor', where 'name' is the key you'd write, 'type' is the expected LUA type and 'allowedFor' is 'function' or 'field')
 
