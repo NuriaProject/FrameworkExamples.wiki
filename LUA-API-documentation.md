@@ -1,15 +1,15 @@
 Nuria::LuaRuntime will create a table called 'Nuria' as global upon creation to export some LuaRuntime specific functions.
 
-### LUA API
+### Lua API
 Please note that by default it is assumed that exposed function are member methods, meaning they're called with a 'self' argument. You can also expose static methods by using annotations, see below.
 
 ##### Nuria.class(*implementation*:Table, *name*:String):Object
 Takes a table which contains the implementation of the class and a name and returns a UserData object. The implementation table is scanned and all fields, whose keys are non-empty strings not beginning with a underscore ("_"), are exposed through the internally created Nuria::MetaObject. Fields of type function are treated as member methods, else they become readable and writable fields accessible through Nuria::MetaField.
 
-##### Nuria.extend(*implementation*:Table, *parent*:String, *name*:String):Object
-Works the same like *Nuria.class*, but takes a class name as *parent*, meaning the implementation table will extend, in C++ terms sub-class, the parent class. To override a method, simply define a function with the same name in the implementation table.
+##### Nuria.extend(*implementation*:Table, *parent*:Object, *name*:String):Object
+Works the same like *Nuria.class*, but takes a object as *parent*, meaning the implementation table will extend, in C++ terms sub-class, the parent class. To override a method, simply define a function with the same name in the implementation table.
 
-### MetaObject features through LUA
+### MetaObject features through Lua
 When traversing the implementation table of *Nuria.class* and *Nuria.extend*, fields with a string key beginning with two underscore characters ("__") with a table as value are treated as directives to the runtime. For this to work you need to **append** the name of the field you're refering to after the two underscores, so if you want to define directives for the field ````foo````, you'd write ````__foo = {}````. Inside this table you can use the following fields to modify the behaviour of the field. (Format is 'name = type:allowedFor', where 'name' is the key you'd write, 'type' is the expected LUA type and 'allowedFor' is 'function' or 'field')
 
 #### annotations = table:function/field
