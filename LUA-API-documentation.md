@@ -1,9 +1,12 @@
 Nuria::LuaRuntime will create a table called 'Nuria' as global upon creation to export some LuaRuntime specific functions.
 
-##### Nuria.class(*implementation*:Table,*name*:String):Object
+### LUA API
+Please note that by default it is assumed that exposed function are member methods, meaning they're called with a 'self' argument. You can also expose static methods by using annotations, see below.
+
+##### Nuria.class(*implementation*:Table, *name*:String):Object
 Takes a table which contains the implementation of the class and a name and returns a UserData object. The implementation table is scanned and all fields, whose keys are non-empty strings not beginning with a underscore ("_"), are exposed through the internally created Nuria::MetaObject. Fields of type function are treated as member methods, else they become readable and writable fields accessible through Nuria::MetaField.
 
-##### Nuria.extend(*implementation*:Table,*parent*:String,*name*:String):Object
+##### Nuria.extend(*implementation*:Table, *parent*:String, *name*:String):Object
 Works the same like *Nuria.class*, but takes a class name as *parent*, meaning the implementation table will extend, in C++ terms sub-class, the parent class. To override a method, simply define a function with the same name in the implementation table.
 
 ### MetaObject features through LUA
@@ -23,6 +26,9 @@ Example, to overload the C++ method "void foo (const QString &str)" you'd write:
 __foo = { name = "void foo(string str)" }
 foo: function(str) ... end
 ````
+
+#### static = boolean:function
+If the value is *true*, this function will be marked as static method.
 
 #### type = string:field
 Defines the type of the field. Defaults to "QVariant". The value can be a C++ type or a LUA type.
