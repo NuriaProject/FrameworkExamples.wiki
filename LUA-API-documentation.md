@@ -3,6 +3,8 @@ Nuria::LuaRuntime will create a table called 'Nuria' as global upon creation to 
 ### Lua API
 Please note that by default it is assumed that exposed function are member methods, meaning they're called with a 'self' argument. You can also expose static methods by using annotations, see below.
 
+The value for 'self' as passed to methods is the object which was returned by Nuria.class() or Nuria.extend().
+
 ##### Nuria.class(*implementation*:Table, *name*:String):Object
 Takes a table which contains the implementation of the class and a name and returns a UserData object. The implementation table is scanned and all fields, whose keys are non-empty strings not beginning with a underscore ("_"), are exposed through the internally created Nuria::MetaObject. Fields of type function are treated as member methods, else they become readable and writable fields accessible through Nuria::MetaField.
 
@@ -17,8 +19,9 @@ When traversing the implementation table of *Nuria.class* and *Nuria.extend*, fi
 #### annotations = table:function/field
 Defines a table which will be exposed as MetaObject annotation for this function or field.
 
-#### verifier = function:function
+#### verifier = function:function/field
 Defines a function which is called before the refered to function is called. If this verifier returns *false*, the call will fail and the refered function is never called. Any other result will lead to a call. The arguments passed to the verifier are exactly the same as which are passed to the refered to method.
+If applied to a field, the setter is called will only be called if the verifier was sucessful, like for functions. This works for manually written setters as well as those without.
 
 #### name = string:function
 Defines the C++-esque name of the function, allowing to overload methods or define which overload should be overriden. The format of the value string is similar to C++ prototypes: "return-type name (argument-type argument-name, ...)" Where types may be classes or lua types (The latter are translated to C++ types). Please note that references are to be omitted in types. When overriding a specific method, all types must be equal to the C++ method.
@@ -30,7 +33,7 @@ foo: function(str) ... end
 ````
 
 #### static = boolean:function
-If the value is *true*, this function will be marked as static method.
+If the value is *true*, this function will be marked as static method. Static methods don't get passed the 'self' argument. If a verifier is defined for this function, it won't get one either.
 
 #### type = string:field
 Defines the type of the field. Defaults to "QVariant". The value can be a C++ type or a LUA type.
