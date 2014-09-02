@@ -4,9 +4,7 @@ this wiki acts as a host for the descriptions for all examples for the Nuria Pro
 To try it yourself, clone the [Framework project](https://github.com/NuriaProject/Framework).
 
 #### Documentation
-If you're looking for the online documentation:
-* Core: http://nuriaproject.github.io/Core/annotated.html
-* Network: http://nuriaproject.github.io/Network/annotated.html
+You can find the online documentation here: http://nuriaproject.github.io/Framework/annotated.html
 
 ### Example index
 Examples ordered by module:
