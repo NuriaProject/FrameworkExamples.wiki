@@ -11,7 +11,11 @@ module, like Network, then add its name to the `NURIA` variable:
 ````NURIA += network````
 
 #### Usage with CMake
-No out-of-the-box scripts are availble, sorry. Though we'd be interested in having some!
+CMake "Config-file packages" are included and will be installed by default. The simplest way to use Nuria is to include the whole Framework: ````find_package(NuriaFramework REQUIRED)````.
+This will load all installed modules. 
+You still need to link your target to all required modules: ````target_link_libray(MyTarget Qt5::Core NuriaCore)````
+
+Tria can be run on all headers in a target by ````nuria_tria(MyTarget)````. This will create a static library with the generated runtime information and link it into your Target.
 
 #### Generic usage
 If you need or want to manually link the framework to your project, here's some information:
