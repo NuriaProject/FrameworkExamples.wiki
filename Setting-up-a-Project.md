@@ -16,5 +16,5 @@ No out-of-the-box scripts are availble, sorry. Though we'd be interested in havi
 #### Generic usage
 If you need or want to manually link the framework to your project, here's some information:
 * Header files reside in `/usr/include/nuria`
-* Libraries reside in `/usr/lib`. Their name-scheme is `libNuria<Module>Qt5.so`
+* Libraries reside in `/usr/lib`. Their name-scheme is `libNuria<Module>.so`
 * Tria is a code-generator. The binary is `/usr/bin/tria`, help is available through `-h`. You're probably most interested in `-o`. Don't forget to tell tria about `-D`efines or `-I`ncludepaths!
